@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة حياتي | Life Dashboard</title>
+    <meta name="description" content="داشبورد متكاملة لتنظيم حياتك - مهام، عادات، أهداف، مالية، ملاحظات، تركيز، تقويم">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">حياتي</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-user">
+            <img src="pics/1000437075.jpg" alt="Selim" class="user-avatar" style="object-fit: cover; padding: 0;">
+            <div class="user-info">
+                <span class="user-name">مرحباً سليم! 👋</span>
+                <span class="user-date" id="currentDate"></span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">الرئيسية</span>
+            </a>
+            <a href="#" class="nav-item" data-page="tasks" id="nav-tasks">
+                <span class="nav-icon">✅</span>
+                <span class="nav-label">المهام</span>
+            </a>
+            <a href="#" class="nav-item" data-page="habits" id="nav-habits">
+                <span class="nav-icon">🔥</span>
+                <span class="nav-label">العادات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="goals" id="nav-goals">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">الأهداف</span>
+            </a>
+            <a href="#" class="nav-item" data-page="finance" id="nav-finance">
+                <span class="nav-icon">💰</span>
+                <span class="nav-label">المالية</span>
+            </a>
+            <a href="#" class="nav-item" data-page="notes" id="nav-notes">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">الملاحظات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="pomodoro" id="nav-pomodoro">
+                <span class="nav-icon">⏱️</span>
+                <span class="nav-label">التركيز</span>
+            </a>
+            <a href="#" class="nav-item" data-page="calendar" id="nav-calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">التقويم</span>
+            </a>
+            <a href="#" class="nav-item" data-page="recorder" id="nav-recorder">
+                <span class="nav-icon">🎙️</span>
+                <span class="nav-label">التسجيلات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="gallery" id="nav-gallery">
+                <span class="nav-icon">🖼️</span>
+                <span class="nav-label">الصور</span>
+            </a>
+            <a href="#" class="nav-item" data-page="sync" id="nav-sync">
+                <span class="nav-icon">☁️</span>
+                <span class="nav-label">المزامنة والنسخ</span>
+            </a>
+            <div style="height:1px;background:var(--border-glass);margin:8px 0;"></div>
+            <a href="#" class="nav-item" data-page="health" id="nav-health">
+                <span class="nav-icon">🧘‍♂️</span>
+                <span class="nav-label">الصحة واللياقة</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics" id="nav-analytics">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">محلل الأداء</span>
+            </a>
+            <a href="#" class="nav-item" data-page="ai" id="nav-ai">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-label">المساعد الذكي</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="quote-widget" id="quoteWidget">
+                <span class="quote-icon">💡</span>
+                <p class="quote-text" id="quoteText">ابدأ يومك بهمة عالية</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Pages will be injected here -->
+        <div id="page-container" class="page-container"></div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/habits.js"></script>
+    <script src="js/goals.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/pomodoro.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/recorder.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/sync.js"></script>
+    <script src="js/health.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/ai.js"></script>
+</body>
+</html>
